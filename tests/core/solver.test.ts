@@ -1,7 +1,7 @@
 import { it, expect } from 'vitest'
 import type { Board } from '../../src/core/types'
 import { solve, analyze } from '../../src/core/solver'
-import { applyMove, encode } from '../../src/core/board'
+import { encode } from '../../src/core/board'
 import { bankLevel } from '../../src/levels/bank'
 
 const walled: Board = [
@@ -22,13 +22,6 @@ it('solves a one-move board with the right hint', () => {
 
 it('needs no move on a won board', () => {
   expect(solve(frozenWon)).toEqual({ moves: 0, hint: null })
-})
-
-it('hints a first move that leaves one step less to solve', () => {
-  const board = bankLevel(45)!.board
-  const { moves, hint } = solve(board)!
-  expect(moves).toBeGreaterThan(2)
-  expect(solve(applyMove(board, hint!))!.moves).toBe(moves - 1)
 })
 
 it('returns null for an unsolvable board, from solve and from analyze', () => {

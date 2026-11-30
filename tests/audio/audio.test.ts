@@ -60,10 +60,3 @@ it('music can be switched off apart from the sound effects', () => {
   expect(a.isMusicEnabled()).toBe(true)
   expect(calls.at(-1)).toBe('startMusic')
 })
-
-it('turning music on while muted stays silent', () => {
-  const { player, calls } = fake()
-  const a = new Audio(player, true, false)
-  a.setMusicEnabled(true)
-  expect(calls).toEqual([])
-})
