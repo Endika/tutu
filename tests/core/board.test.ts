@@ -22,6 +22,18 @@ it('horizontal moves stop before an occupying piece and at walls', () => {
   expect(redMoves).toEqual([1, 2]) // nc is the new head col; wall stops leftward, blocker stops rightward
 })
 
+it('a blocker on the left and the right wall both end a horizontal slide', () => {
+  const b: Board = [
+    { id: 0, r: 2, c: 0, len: 2, o: 'H' },
+    { id: 1, r: 0, c: 2, len: 2, o: 'H' },
+    { id: 2, r: 0, c: 1, len: 2, o: 'V' }, // occupies (0,1)(1,1), blocking the left of piece 1
+  ]
+  const heads = legalMoves(b)
+    .filter((m) => m.idx === 1)
+    .map((m) => m.nc)
+  expect(heads).toEqual([3, 4])
+})
+
 it('vertical moves respect axis and blocking', () => {
   // V piece head at (2,3), tail at (3,3). No blocker in col 3.
   // Up: head slides to rows 1 and 0 (two free cells above).
