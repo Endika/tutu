@@ -16,22 +16,18 @@ export function isWin(b: Board): boolean {
 }
 export function legalMoves(b: Board): Move[] {
   const g = buildGrid(b)
+  const free = (r: number, c: number): boolean => g[r]?.[c] === -1
   const moves: Move[] = []
   for (let idx = 0; idx < b.length; idx++) {
     const p = b[idx] as Piece
-    const row = g[p.r] as number[]
     if (p.o === 'H') {
-      for (let c = p.c - 1; c >= 0 && (row[c] as number) === -1; c--)
-        moves.push({ idx, nr: p.r, nc: c })
+      for (let c = p.c - 1; free(p.r, c); c--) moves.push({ idx, nr: p.r, nc: c })
       const tail = p.c + p.len - 1
-      for (let c = tail + 1; c < SIZE && (row[c] as number) === -1; c++)
-        moves.push({ idx, nr: p.r, nc: p.c + (c - tail) })
+      for (let c = tail + 1; free(p.r, c); c++) moves.push({ idx, nr: p.r, nc: p.c + (c - tail) })
     } else {
-      for (let r = p.r - 1; r >= 0 && ((g[r] as number[])[p.c] as number) === -1; r--)
-        moves.push({ idx, nr: r, nc: p.c })
+      for (let r = p.r - 1; free(r, p.c); r--) moves.push({ idx, nr: r, nc: p.c })
       const tail = p.r + p.len - 1
-      for (let r = tail + 1; r < SIZE && ((g[r] as number[])[p.c] as number) === -1; r++)
-        moves.push({ idx, nr: p.r + (r - tail), nc: p.c })
+      for (let r = tail + 1; free(r, p.c); r++) moves.push({ idx, nr: p.r + (r - tail), nc: p.c })
     }
   }
   return moves
