@@ -1,14 +1,7 @@
 import type { Level } from '../core/types'
 import { bankLevel, bankSize } from './bank'
 import { levelToParams } from '../core/difficulty'
-import { generateAtDepth } from '../core/generator'
-import { makeRng } from '../core/rng'
 import type { GenerateRequest, GenerateResponse } from '../worker/protocol'
-
-export type GenFn = (pieceCount: number, lo: number, hi: number) => Level | null
-
-const liveRng = makeRng(7)
-const defaultGen: GenFn = (pc, lo, hi) => generateAtDepth(pc, lo, hi, liveRng)
 
 // Off-bank ("tail") difficulty. The ramp keeps climbing with the level, but pieces
 // and depth are capped so a board is still found quickly off the UI thread, and the
@@ -35,15 +28,8 @@ export function willGenerate(index: number): boolean {
 // (sorted ascending) so the tail never drops back to trivial puzzles.
 function recycleHard(index: number): Level {
   const hardStart = Math.floor(bankSize * 0.75)
-  const span = Math.max(1, bankSize - hardStart)
+  const span = bankSize - hardStart
   return bankLevel(hardStart + (index % span))!
-}
-
-export function nextLevel(index: number, gen: GenFn = defaultGen): Level {
-  const fromBank = bankLevel(index)
-  if (fromBank) return fromBank
-  const { pieceCount, lo, hi } = tailParams(index)
-  return gen(pieceCount, lo, hi) ?? recycleHard(index)
 }
 
 // The subset of Worker this module uses, so tests can drive it with an in-memory fake.
@@ -73,6 +59,7 @@ export function createAsyncSource(spawn: () => LevelWorker): (index: number) => 
     worker = null
     const err = new Error(reason)
     for (const p of pending.values()) p.reject(err)
+    // Stryker disable next-line CallExpression: only frees the rejected requests, settling twice is a no-op
     pending.clear()
   }
 
@@ -83,6 +70,7 @@ export function createAsyncSource(spawn: () => LevelWorker): (index: number) => 
       const { id, level } = (e as MessageEvent<GenerateResponse>).data
       const p = pending.get(id)
       if (!p) return
+      // Stryker disable next-line CallExpression: only frees the settled request, settling twice is a no-op
       pending.delete(id)
       // On starve, recycle a hard bank level rather than re-running heavy
       // generation on the main thread (which would freeze the UI).
@@ -100,6 +88,7 @@ export function createAsyncSource(spawn: () => LevelWorker): (index: number) => 
     const { pieceCount, lo, hi } = tailParams(index)
     return new Promise<Level>((resolve, reject) => {
       const w = getWorker()
+      // Stryker disable next-line UpdateOperator: any distinct ids work
       const id = ++msgSeq
       pending.set(id, { index, resolve, reject })
       const request: GenerateRequest = { id, pieceCount, lo, hi, maxLayouts: TAIL_MAX_LAYOUTS }

@@ -13,6 +13,7 @@ const DEFAULT: SaveState = { levelIndex: 0, muted: false, lang: 'en', musicOff: 
 export function load(store?: KV): SaveState {
   try {
     const kv = store ?? localStorage
+    // Stryker disable next-line StringLiteral: an empty string fails to parse and falls back to the same defaults
     return { ...DEFAULT, ...JSON.parse(kv.getItem(KEY) ?? '{}') }
   } catch {
     return { ...DEFAULT }

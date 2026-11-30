@@ -1,6 +1,7 @@
 import { it, expect } from 'vitest'
 import bank from '../../src/levels/levels.json'
 import { solve } from '../../src/core/solver'
+import { bankLevel, bankSize } from '../../src/levels/bank'
 import type { Level } from '../../src/core/types'
 
 const levels = bank as Level[]
@@ -24,4 +25,12 @@ it('ships a non-trivial, solvable, difficulty-sorted bank', () => {
   expect(max).toBeLessThanOrEqual(Math.ceil(levels.length * 0.25))
 
   expect(levels.at(-1)!.optimalMoves).toBeGreaterThanOrEqual(10)
+})
+
+it('bankLevel serves each bank level and null outside the bank', () => {
+  expect(bankSize).toBe(levels.length)
+  expect(bankLevel(0)).toEqual(levels[0])
+  expect(bankLevel(bankSize - 1)).toEqual(levels.at(-1))
+  expect(bankLevel(bankSize)).toBeNull()
+  expect(bankLevel(-1)).toBeNull()
 })
