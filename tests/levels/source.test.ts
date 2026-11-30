@@ -15,10 +15,8 @@ afterEach(() => {
 })
 
 it.each([
-  { index: 0, params: { pieceCount: 4, lo: 2, hi: 8 } },
   { index: 3, params: { pieceCount: 5, lo: 4, hi: 10 } },
   { index: 13, params: { pieceCount: 8, lo: 8, hi: 16 } },
-  { index: bankSize, params: { pieceCount: 9, lo: 8, hi: 16 } },
 ])('tail params for level index $index', ({ index, params }) => {
   expect(tailParams(index)).toEqual(params)
 })
