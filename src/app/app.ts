@@ -1,5 +1,5 @@
-import type { Board, Level, Move } from '../core/types'
-import { applyMove, isWin } from '../core/board'
+import type { Level, Move } from '../core/types'
+import { isWin } from '../core/board'
 import { solve } from '../core/solver'
 import { nextLevelAsync, willGenerate } from '../levels/source'
 import { createScene } from '../render/scene'
@@ -7,7 +7,9 @@ import type { SceneController } from '../render/scene'
 import { Audio } from '../audio/audio'
 import { WebPlayer } from '../audio/web-player'
 import { load, save } from '../state/persistence'
-import { setLang, detectLang, LOCALES } from '../i18n/index'
+import { setLang, detectLang } from '../i18n/index'
+import { startPlay, playMove, undo, reset, startLang } from './play'
+import type { PlayState } from './play'
 import {
   buildHud,
   updateCounters,
@@ -21,13 +23,9 @@ import {
   showLoadError,
 } from './hud'
 
-function deepCopy(b: Board): Board {
-  return b.map((p) => ({ ...p }))
-}
-
 export async function startApp(): Promise<void> {
   const saved = load()
-  const lang = saved.lang && saved.lang in LOCALES ? saved.lang : detectLang()
+  const lang = startLang(saved.lang, detectLang)
   setLang(lang)
 
   const canvas = document.getElementById('scene') as HTMLCanvasElement
@@ -37,13 +35,9 @@ export async function startApp(): Promise<void> {
   const audio = new Audio(new WebPlayer(), saved.muted, !saved.musicOff)
 
   let levelIndex = saved.levelIndex
-  let currentBoard: Board = []
-  let startBoard: Board = []
-  let history: Board[] = []
-  let moveCount = 0
+  let play: PlayState = startPlay([])
   let musicStarted = false
   let currentLang = lang
-  let won = false
 
   function persistState(): void {
     save({
@@ -73,27 +67,20 @@ export async function startApp(): Promise<void> {
       return
     }
     if (generating) hideLoading()
-    currentBoard = deepCopy(lvl.board)
-    startBoard = deepCopy(lvl.board)
-    history = []
-    moveCount = 0
-    won = false
+    play = startPlay(lvl.board)
     hideWin()
-    scene.renderBoard(currentBoard)
-    updateCounters(index, moveCount)
+    scene.renderBoard(play.board)
+    updateCounters(index, play.history.length)
     levelIndex = index
     onLoaded?.()
   }
 
   scene.setOnMove((move: Move) => {
-    history.push(deepCopy(currentBoard))
-    currentBoard = applyMove(currentBoard, move)
-    moveCount++
+    play = playMove(play, move)
     audio.slide()
-    scene.renderBoard(currentBoard)
-    updateCounters(levelIndex, moveCount)
-    if (isWin(currentBoard)) {
-      won = true
+    scene.renderBoard(play.board)
+    updateCounters(levelIndex, play.history.length)
+    if (isWin(play.board)) {
       audio.victory()
       showWin()
     }
@@ -105,26 +92,21 @@ export async function startApp(): Promise<void> {
 
   const handlers = {
     onReset(): void {
-      currentBoard = deepCopy(startBoard)
-      history = []
-      moveCount = 0
-      won = false
+      play = reset(play)
       hideWin()
-      scene.renderBoard(currentBoard)
-      updateCounters(levelIndex, moveCount)
+      scene.renderBoard(play.board)
+      updateCounters(levelIndex, 0)
     },
     onUndo(): void {
-      const prev = history.pop()
-      if (!prev) return
-      currentBoard = prev
-      moveCount = Math.max(0, moveCount - 1)
-      won = false
+      const back = undo(play)
+      if (!back) return
+      play = back
       hideWin()
-      scene.renderBoard(currentBoard)
-      updateCounters(levelIndex, moveCount)
+      scene.renderBoard(play.board)
+      updateCounters(levelIndex, play.history.length)
     },
     onHint(): void {
-      const s = solve(currentBoard)
+      const s = solve(play.board)
       if (s?.hint) scene.highlightHint(s.hint)
     },
     onNext(): void {
@@ -155,9 +137,9 @@ export async function startApp(): Promise<void> {
         ...handlers,
         isMuted: () => audio.isMuted(),
         getLevelIndex: () => levelIndex,
-        getMoveCount: () => moveCount,
+        getMoveCount: () => play.history.length,
         getCurrentLang: () => currentLang,
-        isWon: () => won,
+        isWon: () => play.won,
       })
     },
     isMuted(): boolean {
@@ -170,13 +152,13 @@ export async function startApp(): Promise<void> {
       return levelIndex
     },
     getMoveCount(): number {
-      return moveCount
+      return play.history.length
     },
     getCurrentLang(): string {
       return currentLang
     },
     isWon(): boolean {
-      return won
+      return play.won
     },
   }
 
