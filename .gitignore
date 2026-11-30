@@ -19,3 +19,6 @@ pnpm-debug.log*
 Thumbs.db
 
 *.local
+
+.stryker-tmp/
+reports/
