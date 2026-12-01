@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.8](https://github.com/Endika/tutu/compare/v0.4.7...v0.4.8) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump glob override to 14 and cross-spawn to 7.1 ([b1a9312](https://github.com/Endika/tutu/commit/b1a9312e434f7e6eaba3469405fb85c0df3e3219))
+
 ## [0.4.7](https://github.com/Endika/tutu/compare/v0.4.6...v0.4.7) (2026-11-23)
 
 
