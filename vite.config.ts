@@ -53,6 +53,18 @@ export default defineConfig({
   ],
   build: { sourcemap: true, target: 'es2022' },
   test: {
+    coverage: {
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['**/*.d.ts'],
+      reporter: ['text'],
+      thresholds: {
+        autoUpdate: (value: number) => Math.floor(value),
+        lines: 37,
+        branches: 38,
+        functions: 46,
+        statements: 39,
+      },
+    },
     environment: 'jsdom',
   },
 })
