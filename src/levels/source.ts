@@ -6,7 +6,7 @@ import type { GenerateRequest, GenerateResponse } from '../worker/protocol'
 // Off-bank ("tail") difficulty. The ramp keeps climbing with the level, but pieces
 // and depth are capped so a board is still found quickly off the UI thread, and the
 // depth window is widened so generation rarely starves and falls back.
-export const TAIL_MAX_LAYOUTS = 80
+const TAIL_MAX_LAYOUTS = 80
 export function tailParams(index: number): { pieceCount: number; lo: number; hi: number } {
   const p = levelToParams(index + 1)
   // Aim for genuinely hard boards (~9-12 optimal moves). This takes a few seconds
