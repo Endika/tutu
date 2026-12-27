@@ -1,27 +1,27 @@
-import type { Level, Move } from '../core/types'
-import { isWin } from '../core/board'
-import { solve } from '../core/solver'
-import { nextLevelAsync, willGenerate } from '../levels/source'
-import { createScene } from '../render/scene'
-import type { SceneController } from '../render/scene'
 import { Audio } from '../audio/audio'
 import { WebPlayer } from '../audio/web-player'
+import { isWin } from '../core/board'
+import { solve } from '../core/solver'
+import type { Level, Move } from '../core/types'
+import { detectLang, setLang } from '../i18n/index'
+import { nextLevelAsync, willGenerate } from '../levels/source'
+import type { SceneController } from '../render/scene'
+import { createScene } from '../render/scene'
 import { load, save } from '../state/persistence'
-import { setLang, detectLang } from '../i18n/index'
-import { startPlay, playMove, undo, reset, startLang } from './play'
-import type { PlayState } from './play'
 import {
   buildHud,
-  updateCounters,
-  showWin,
+  hideLoading,
   hideWin,
   refreshLabels,
-  updateMuteLabel,
-  updateMusicLabel,
-  showLoading,
-  hideLoading,
   showLoadError,
+  showLoading,
+  showWin,
+  updateCounters,
+  updateMusicLabel,
+  updateMuteLabel,
 } from './hud'
+import type { PlayState } from './play'
+import { playMove, reset, startLang, startPlay, undo } from './play'
 
 export async function startApp(): Promise<void> {
   const saved = load()

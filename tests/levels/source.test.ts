@@ -1,14 +1,14 @@
-import { it, expect, vi, afterEach } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
+import type { Level } from '../../src/core/types'
+import { bankLevel, bankSize } from '../../src/levels/bank'
+import type { LevelWorker } from '../../src/levels/source'
 import {
   createAsyncSource,
   nextLevelAsync,
   tailParams,
   willGenerate,
 } from '../../src/levels/source'
-import type { LevelWorker } from '../../src/levels/source'
-import type { Level } from '../../src/core/types'
 import type { GenerateRequest } from '../../src/worker/protocol'
-import { bankLevel, bankSize } from '../../src/levels/bank'
 
 afterEach(() => {
   vi.unstubAllGlobals()

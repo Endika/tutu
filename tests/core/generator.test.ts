@@ -1,6 +1,6 @@
-import { it, expect } from 'vitest'
-import { makeRng } from '../../src/core/rng'
+import { expect, it } from 'vitest'
 import { generateAtDepth, randomLayout } from '../../src/core/generator'
+import { makeRng } from '../../src/core/rng'
 import { solve } from '../../src/core/solver'
 
 type Rng = Parameters<typeof randomLayout>[1]
@@ -35,8 +35,14 @@ it('gives up after 300 tries when the pieces cannot fit', () => {
   const inner = makeRng(1)
   let draws = 0
   const rng: Rng = {
-    next: () => (draws++, inner.next()),
-    int: (n) => (draws++, inner.int(n)),
+    next: () => {
+      draws++
+      return inner.next()
+    },
+    int: (n) => {
+      draws++
+      return inner.int(n)
+    },
   }
   randomLayout(36, rng)
   expect(draws).toBe(1 + 4 * 300)

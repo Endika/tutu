@@ -1,8 +1,8 @@
-import type { Board, Level, Orientation, Piece } from './types'
-import { SIZE, EXIT_ROW } from './types'
-import { cellsOf, buildGrid, decode } from './board'
-import { analyze } from './solver'
+import { buildGrid, cellsOf, decode } from './board'
 import type { makeRng } from './rng'
+import { analyze } from './solver'
+import type { Board, Level, Orientation, Piece } from './types'
+import { EXIT_ROW, SIZE } from './types'
 
 type Rng = ReturnType<typeof makeRng>
 

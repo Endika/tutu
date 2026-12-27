@@ -1,6 +1,6 @@
+import { applyMove, decode, encode, isWin, legalMoves } from './board'
 import type { Board, Move } from './types'
 import { SIZE } from './types'
-import { legalMoves, applyMove, isWin, encode, decode } from './board'
 
 interface Node {
   b: Board

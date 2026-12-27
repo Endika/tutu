@@ -1,6 +1,6 @@
-import { it, expect } from 'vitest'
+import { expect, it } from 'vitest'
+import { playMove, reset, startLang, startPlay, undo } from '../../src/app/play'
 import type { Board } from '../../src/core/types'
-import { startPlay, playMove, undo, reset, startLang } from '../../src/app/play'
 
 const board: Board = [{ id: 0, r: 2, c: 2, len: 2, o: 'H' }]
 const slide = (nc: number) => ({ idx: 0, nr: 2, nc })

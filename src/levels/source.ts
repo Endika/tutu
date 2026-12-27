@@ -1,7 +1,7 @@
-import type { Level } from '../core/types'
-import { bankLevel, bankSize } from './bank'
 import { levelToParams } from '../core/difficulty'
+import type { Level } from '../core/types'
 import type { GenerateRequest, GenerateResponse } from '../worker/protocol'
+import { bankLevel, bankSize } from './bank'
 
 // Off-bank ("tail") difficulty. The ramp keeps climbing with the level, but pieces
 // and depth are capped so a board is still found quickly off the UI thread, and the

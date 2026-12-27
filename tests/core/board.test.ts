@@ -1,6 +1,6 @@
-import { it, expect } from 'vitest'
+import { expect, it } from 'vitest'
+import { applyMove, decode, encode, isWin } from '../../src/core/board'
 import type { Board } from '../../src/core/types'
-import { isWin, applyMove, encode, decode } from '../../src/core/board'
 
 it('detects a win only when the red car reaches cols 4-5', () => {
   const red: Board = [{ id: 0, r: 2, c: 0, len: 2, o: 'H' }]

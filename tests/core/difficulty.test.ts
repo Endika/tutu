@@ -1,4 +1,4 @@
-import { it, expect } from 'vitest'
+import { expect, it } from 'vitest'
 import { levelToParams } from '../../src/core/difficulty'
 
 it('level 1 ramps to the easiest params', () => {

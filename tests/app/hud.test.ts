@@ -1,6 +1,6 @@
-import { it, expect, beforeEach } from 'vitest'
-import { buildHud, showLoading, showLoadError, hideLoading } from '../../src/app/hud'
+import { beforeEach, expect, it } from 'vitest'
 import type { HudHandlers } from '../../src/app/hud'
+import { buildHud, hideLoading, showLoadError, showLoading } from '../../src/app/hud'
 import { setLang } from '../../src/i18n'
 import { en } from '../../src/i18n/locales/en'
 

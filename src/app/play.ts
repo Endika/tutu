@@ -1,5 +1,5 @@
-import type { Board, Move } from '../core/types'
 import { applyMove, isWin } from '../core/board'
+import type { Board, Move } from '../core/types'
 import { isLocale } from '../i18n/index'
 
 export interface PlayState {

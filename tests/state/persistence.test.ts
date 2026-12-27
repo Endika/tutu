@@ -1,6 +1,7 @@
-import { it, expect } from 'vitest'
-import { load, save } from '../../src/state/persistence'
+import { expect, it } from 'vitest'
 import type { KV } from '../../src/state/persistence'
+import { load, save } from '../../src/state/persistence'
+
 function memKV(): KV {
   const m = new Map<string, string>()
   return {

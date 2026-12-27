@@ -3,7 +3,7 @@
 import { generateAtDepth } from '../core/generator'
 import { makeRng } from '../core/rng'
 import type { Level } from '../core/types'
-import { isGenerateRequest, type GenerateResponse } from './protocol'
+import { type GenerateResponse, isGenerateRequest } from './protocol'
 
 declare const self: DedicatedWorkerGlobalScope
 
