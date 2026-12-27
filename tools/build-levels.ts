@@ -1,9 +1,9 @@
-import { makeRng } from '../src/core/rng'
-import { generateAtDepth } from '../src/core/generator'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { encode } from '../src/core/board'
+import { generateAtDepth } from '../src/core/generator'
+import { makeRng } from '../src/core/rng'
 import type { Level } from '../src/core/types'
-import { writeFileSync, mkdirSync } from 'fs'
-import { join } from 'path'
 
 const OVERALL_CAP_MS = 240_000
 const BAND_BUDGET_MS = 20_000

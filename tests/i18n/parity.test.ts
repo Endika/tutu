@@ -1,7 +1,8 @@
-import { it, expect } from 'vitest'
-import { LOCALES, detectLang, isLocale, setLang, t } from '../../src/i18n'
+import { expect, it } from 'vitest'
+import { detectLang, isLocale, LOCALES, setLang, t } from '../../src/i18n'
 import { en } from '../../src/i18n/locales/en'
 import { es } from '../../src/i18n/locales/es'
+
 it('every locale defines every key with a non-empty string', () => {
   const keys = Object.keys(en) as (keyof typeof en)[]
   for (const [code, dict] of Object.entries(LOCALES))

@@ -1,7 +1,7 @@
-import { it, expect } from 'vitest'
-import type { Board } from '../../src/core/types'
-import { solve, analyze } from '../../src/core/solver'
+import { expect, it } from 'vitest'
 import { encode } from '../../src/core/board'
+import { analyze, solve } from '../../src/core/solver'
+import type { Board } from '../../src/core/types'
 import { bankLevel } from '../../src/levels/bank'
 
 const walled: Board = [

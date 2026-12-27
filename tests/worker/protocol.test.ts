@@ -1,4 +1,4 @@
-import { it, expect } from 'vitest'
+import { expect, it } from 'vitest'
 import { isGenerateRequest } from '../../src/worker/protocol'
 
 const valid = { id: 1, pieceCount: 9, lo: 8, hi: 14 }

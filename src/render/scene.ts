@@ -1,7 +1,7 @@
 import * as THREE from 'three'
+import { buildGrid, legalMoves } from '../core/board'
 import type { Board, Move, Piece } from '../core/types'
-import { SIZE, EXIT_ROW } from '../core/types'
-import { legalMoves, buildGrid } from '../core/board'
+import { EXIT_ROW, SIZE } from '../core/types'
 import { createCarGroup } from './car'
 
 // Fixed palette: id 0 = red car, rest bright colours

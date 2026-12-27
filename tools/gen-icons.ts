@@ -1,6 +1,6 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import sharp from 'sharp'
-import { join } from 'path'
-import { existsSync } from 'fs'
 
 const root = join(import.meta.dirname, '..')
 const publicDir = join(root, 'public')

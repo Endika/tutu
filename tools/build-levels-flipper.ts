@@ -8,13 +8,13 @@
 //
 // Run from the repo root, with flipper-tutu cloned next to it: npx tsx tools/build-levels-flipper.ts
 
-import { makeRng } from '../src/core/rng'
-import { randomLayout } from '../src/core/generator'
-import { analyze } from '../src/core/solver'
+import { writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { decode } from '../src/core/board'
+import { randomLayout } from '../src/core/generator'
+import { makeRng } from '../src/core/rng'
+import { analyze } from '../src/core/solver'
 import type { Board, Level } from '../src/core/types'
-import { writeFileSync } from 'fs'
-import { join } from 'path'
 
 const TOTAL = 100
 const MIN_DEPTH = 2

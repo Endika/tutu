@@ -1,4 +1,4 @@
-import { t, LOCALES } from '../i18n/index'
+import { LOCALES, t } from '../i18n/index'
 
 export interface HudHandlers {
   onReset(): void

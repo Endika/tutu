@@ -1,8 +1,8 @@
-import { it, expect } from 'vitest'
-import bank from '../../src/levels/levels.json'
+import { expect, it } from 'vitest'
 import { solve } from '../../src/core/solver'
-import { bankLevel, bankSize } from '../../src/levels/bank'
 import type { Level } from '../../src/core/types'
+import { bankLevel, bankSize } from '../../src/levels/bank'
+import bank from '../../src/levels/levels.json'
 
 const levels = bank as Level[]
 

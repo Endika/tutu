@@ -1,4 +1,4 @@
-import { it, expect } from 'vitest'
+import { expect, it } from 'vitest'
 import { makeRng } from '../../src/core/rng'
 
 it('is a fixed sequence per seed, and seed 0 is the same as seed 1', () => {

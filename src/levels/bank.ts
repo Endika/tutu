@@ -1,5 +1,5 @@
-import data from './levels.json'
 import type { Level } from '../core/types'
+import data from './levels.json'
 
 const bank = data as Level[]
 export const bankSize = bank.length

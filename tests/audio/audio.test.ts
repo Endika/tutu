@@ -1,6 +1,6 @@
-import { it, expect } from 'vitest'
-import { Audio } from '../../src/audio/audio'
+import { expect, it } from 'vitest'
 import type { Player } from '../../src/audio/audio'
+import { Audio } from '../../src/audio/audio'
 
 function fake() {
   const calls: string[] = []
