@@ -55,7 +55,6 @@
       "preset": "recommended",
       "style": {
         "noNonNullAssertion": "off",
-        "noDescendingSpecificity": "off",
         "useTemplate": "off"
       },
       "suspicious": {
@@ -65,8 +64,7 @@
           "options": {
             "allow": ["warn", "error"]
           }
-        },
-        "noConfusingVoidType": "off"
+        }
       },
       "complexity": {
         "useLiteralKeys": "off",
