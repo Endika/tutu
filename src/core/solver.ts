@@ -60,7 +60,7 @@ export function analyze(
   // by its head column — mirror isWin() in board.ts, which ignores the row.
   const isWinEnc = (e: string) => e.charCodeAt(0) % SIZE === SIZE - 2
   const wins: string[] = isWinEnc(first) ? [first] : []
-  for (let frontier = [first]; frontier.length;) {
+  for (let frontier = [first]; frontier.length; ) {
     frontier = expand(template, frontier, comp)
     for (const e of frontier) if (isWinEnc(e)) wins.push(e)
   }
