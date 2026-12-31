@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.9](https://github.com/Endika/tutu/compare/v0.4.8...v0.4.9) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** bump dev dependencies to clear security advisories ([4993732](https://github.com/Endika/tutu/commit/499373247e1b6d56a054b56982b37cfc03dff0d7))
+
 ## [0.4.8](https://github.com/Endika/tutu/compare/v0.4.7...v0.4.8) (2026-12-01)
 
 
